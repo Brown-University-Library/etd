@@ -13,7 +13,7 @@ dependencies = [
     "django-dotenv~=1.4.0",
     "django-import-export~=3.0.0",
     "django-model-utils~=4.1.1",
-    "Django~=4.2.0",
+    "Django~=5.2.0",
     "requests~=2.26.0",
     "bdrxml==1.4",
     "django-shibboleth-remoteuser==0.12",
@@ -33,4 +33,23 @@ staging = [
 ]
 production = [
     "mysqlclient~=2.1.0",
+]
+
+[tool.uv]
+required-version = ">=0.13.4"        # Addresses Critical CVE-2026-119327. <https://github.com/advisories/GHSA-hq85-5cpj-mr62>
+
+constraint-dependencies = [
+    "anyio>=4.14.2",                 # Addresses Critical CVE-2026-63374. <https://github.com/advisories/GHSA-82r6-8w77-94w6>
+    "certifi>=2026.10.23",           # Addresses Critical CVE-2026-144304. <https://github.com/advisories/GHSA-6q48-6c7w-9gw2>
+    "cryptography>=46.0.7",          # Addresses Critical CVE-2026-39892. <https://osv.dev/vulnerability/PYSEC-2026-36>
+    "django>=5.2.20",                # Addresses Critical CVE-2026-132092 on Django 5.2.x. <https://www.cve.org/CVERecord?id=CVE-2026-132092>
+    "h11>=0.16.0",                   # Addresses Critical CVE-2025-43859. <https://github.com/advisories/GHSA-vqfr-h8mv-ghfj>
+    "pymysql>=1.1.1",                # Addresses Critical CVE-2024-36039. <https://github.com/advisories/GHSA-v9hf-5j83-6xpp>
+    "sqlparse>=0.6.0",               # Addresses Critical CVE-2026-59894. <https://security.snyk.io/vuln/SNYK-PYTHON-SQLPARSE-18905644>
+    "urllib3>=1.23",                 # Addresses Critical CVE-2018-20060. <https://github.com/advisories/GHSA-www2-v7xj-xrc6>
+
+    "greenlet==3.2.5",               # System compatibility
+    "mysqlclient>=2.1,<2.2",         # System compatibility
+    "rq>=1.16,<1.17",                # System compatibility
+    "redis>=4.5,<4.6",               # System compatibility
 ]
