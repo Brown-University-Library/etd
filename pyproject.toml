@@ -14,7 +14,7 @@ dependencies = [
     "django-import-export~=3.0.0",
     "django-model-utils~=4.1.1",
     "Django~=5.2.0",
-    "requests~=2.26.0",
+    "requests>=2.26,<2.34",
     "bdrxml==1.4",
     "django-shibboleth-remoteuser==0.12",
     "django-bulstyle @ https://github.com/Brown-University-Library/django-bulstyle/archive/refs/tags/v1.4.5.zip",
