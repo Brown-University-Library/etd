@@ -129,6 +129,7 @@ class TestRegister(TestCase, CandidateCreator):
         response = auth_client.get(reverse('register'), **{'Shibboleth-sn': 'Jones'})
         self.assertContains(response, 'Registration:')
         response_text = response.content.decode('utf8')
+        print("THIS IS THE RESPONSE TEXT: %s" % response_text)
         last_name_input = '<input type="text" name="last_name" value="Jones" maxlength="190" class="textinput textInput form-control" required id="id_last_name">'
         self.assertInHTML(last_name_input, response_text)
         self.assertContains(response, 'Must match name on thesis or dissertation')
